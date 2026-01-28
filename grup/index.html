@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirect ke Grup Telegram - Jasa Website & Lainnya</title>
+    <meta name="description" content="Bergabung dengan grup Telegram untuk informasi jasa website terupdate">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #0088cc;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            padding: 40px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .telegram-btn {
+            display: inline-block;
+            background: white;
+            color: #0088cc;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 30px;
+            transition: transform 0.3s;
+        }
+        .telegram-btn:hover {
+            transform: scale(1.05);
+        }
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #0088cc;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Menuju Grup Telegram</h1>
+        <p>Anda akan diarahkan ke grup Telegram "Jasa Website & Lainnya" dalam <span id="countdown">3</span> detik...</p>
+        
+        <div class="loader"></div>
+        
+        <p>Jika tidak otomatis redirect, klik tombol di bawah:</p>
+        <a href="https://t.me/jasawebsitedll" class="telegram-btn" id="telegramLink">
+            📱 Buka Telegram Sekarang
+        </a>
+    </div>
+
+    <script>
+        let count = 3;
+        const countdownElement = document.getElementById('countdown');
+        const telegramUrl = 'https://t.me/jasawebsitedll';
+        
+        function updateCountdown() {
+            countdownElement.textContent = count;
+            if (count <= 0) {
+                redirectToTelegram();
+            } else {
+                count--;
+                setTimeout(updateCountdown, 1000);
+            }
+        }
+        
+        function redirectToTelegram() {
+            // Cek device untuk optimal redirect
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // Coba buka Telegram app
+                window.location.href = 'tg://resolve?domain=jasawebsitedll';
+                setTimeout(() => {
+                    window.location.href = telegramUrl;
+                }, 1500);
+            } else {
+                window.location.href = telegramUrl;
+            }
+        }
+        
+        // Start countdown
+        updateCountdown();
+        
+        // Auto-click link setelah 1.5 detik untuk UX yang lebih baik
+        setTimeout(() => {
+            document.getElementById('telegramLink').click();
+        }, 1500);
+    </script>
+</body>
+</html>
